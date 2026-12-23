@@ -65,6 +65,14 @@ def test_convert(sdd, tmp_path):
     assert sample[0].shape == (3, cfg.image_size, cfg.image_size)
 
 
+def test_image_without_annotation_is_skipped(sdd, tmp_path):
+    next(sdd.rglob("003.xml")).write_bytes(b"\xff\xd8\xff\xe1 a JPEG")
+    info = prepare_semantic_drone(
+        sdd, tmp_path / "out", load_config("configs/real.yaml").data, 2, 2, 2
+    )
+    assert info["n_scenes"] == 5
+
+
 def test_block_splits_keep_neighbours_together():
     names = [f"{i:03d}" for i in range(400)]
     splits = block_splits(names, 280, 40, 80, seed=1337)

@@ -39,6 +39,9 @@ from torch.utils.data import Dataset
 from aerial_vit.config import ARTIFACTS_DIR, REPO_ROOT, Config, DataCfg
 from aerial_vit.data.synthetic import PALETTE
 from aerial_vit.data.transforms import build_eval_transform, build_train_transform
+from aerial_vit.utils.logging import get_logger
+
+log = get_logger("aerialvit.data")
 
 MANIFEST_NAME = "data_manifest.json"
 
@@ -344,8 +347,13 @@ def prepare_semantic_drone(
     for sub in ("images", "masks", "boxes", "meta"):
         (out_root / sub).mkdir(parents=True, exist_ok=True)
 
-    def convert(img_p: Path) -> str:
+    def convert(img_p: Path) -> str | None:
         name = img_p.stem
+        try:
+            ElementTree.parse(xml_dir / f"{name}.xml")
+        except ElementTree.ParseError:  # 389.xml is a JPEG in the official v1.1 archive
+            log.warning("skipping %s: its annotation file is not XML", name)
+            return None
         img = cv2.imread(str(img_p))
         lbl = cv2.imread(str(lbl_dir / f"{name}.png"))
         if img is None or lbl is None or img.shape != lbl.shape:
@@ -363,7 +371,8 @@ def prepare_semantic_drone(
         return name
 
     with ThreadPoolExecutor(4) as pool:
-        names = list(pool.map(convert, sorted(img_dir.glob("*.jpg"))))
+        converted = pool.map(convert, sorted(img_dir.glob("*.jpg")))
+        names = [name for name in converted if name]
     if not names:
         raise RuntimeError(f"no images under {img_dir}")
 

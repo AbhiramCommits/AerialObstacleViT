@@ -1,4 +1,4 @@
-# Semantic Drone Dataset v1.1, all 400 public images, split by blocks of consecutive images.
+# Semantic Drone Dataset v1.1, 399 of the 400 public images (one has no annotation), split by blocks of consecutive images.
 # Same data block as real.yaml. python scripts/fetch_data.py --config configs/real.yaml --src <zip, folder or URL> --force
 defaults: base
 
@@ -11,7 +11,8 @@ data:
   num_workers: 4
   n_train: 280
   n_val: 40
-  n_test: 80
+  n_test: 79
+  rare_pixel_threshold: 0.02  # person and vehicle cover 1.0% each
 
 model:
   seg_head: conv
