@@ -1,4 +1,4 @@
-"""``fetch_data`` -- obtain the dataset, or generate the synthetic fallback.
+"""``fetch_data`` -- obtain the dataset, or generate synthetic scenes.
 
 Resolution order:
 
@@ -6,16 +6,17 @@ Resolution order:
    variable pointing at an already-prepared canonical dataset root.
 2. A local copy of the Semantic Drone Dataset (``--src`` points at a directory
    or zip containing ``images/`` + ``label_images_semantic/`` + ``class_dict.csv``).
-3. **Synthetic fallback** -- ``aerial_vit.data.synthetic`` generates a
-   deterministic procedural aerial dataset.
+3. Without a source, ``aerial_vit.data.synthetic`` generates a deterministic
+   procedural aerial dataset. A source that was requested but fails is an error.
 
-Whichever route is taken is recorded honestly in ``artifacts/data_manifest.json``
+Whichever route is taken is recorded in ``artifacts/data_manifest.json``
 under ``source`` / ``source_detail``.
 """
 
 from __future__ import annotations
 
 import os
+import shutil
 import tempfile
 import zipfile
 from pathlib import Path
@@ -110,15 +111,16 @@ def run_fetch(cfg: Config, src: str | None, force: bool) -> dict:
             real_root = out_root
             source_detail = f"Semantic Drone Dataset prepared from {requested}"
             log.info("prepared %d scenes", info["n_scenes"])
-        except Exception as exc:  # noqa: BLE001 - fall back honestly
-            log.warning("Semantic Drone Dataset unavailable (%s: %s)", type(exc).__name__, exc)
-            real_root = None
-            source_detail = f"semantic_drone unavailable: {type(exc).__name__}: {exc}"
+        finally:
+            if tmp is not None:
+                shutil.rmtree(tmp)
 
-    if source_pref == "semantic_drone" and real_root is None:
-        log.warning("source=semantic_drone requested but unavailable; falling back to synthetic")
+    if real_root is None and (requested or source_pref == "semantic_drone"):
+        raise typer.BadParameter(
+            "the real dataset was requested but not found; pass --src with its path or URL"
+        )
 
-    # --- route 3: synthetic fallback --------------------------------------- #
+    # --- route 3: synthetic scenes --------------------------------------- #
     if real_root is None:
         syn_root = data_root / "synthetic"
         n_scenes = max(cfg.data.synthetic.n_scenes, n_need)
@@ -130,7 +132,7 @@ def run_fetch(cfg: Config, src: str | None, force: bool) -> dict:
         )
         write_splits(syn_root, splits)
         real_root = syn_root
-        source_detail = source_detail or "synthetic procedural fallback (deterministic)"
+        source_detail = source_detail or "synthetic procedural scenes (deterministic)"
 
     # --- manifest ---------------------------------------------------------- #
     splits = read_splits(real_root)
@@ -160,7 +162,7 @@ def main(
     force: bool = typer.Option(False, "--force", help="Regenerate even if a manifest exists."),
     set_: list[str] = SetOpt,
 ) -> None:
-    """Fetch the Semantic Drone Dataset, else generate the synthetic fallback."""
+    """Fetch the Semantic Drone Dataset, or generate synthetic scenes when no source is given."""
     cfg = load_cli_config(config, set_)
     manifest = run_fetch(cfg, src, force)
     typer.echo(

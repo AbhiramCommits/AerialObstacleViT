@@ -52,7 +52,6 @@ def run_benchmark(
     iterations: int = 50,
     warmup: int = 10,
     requirement_hz: float = 10.0,
-    onnx_provider: str = "CPUExecutionProvider",
 ) -> dict:
     import copy as _copy
 
@@ -72,6 +71,10 @@ def run_benchmark(
     log.info(
         "benchmarking %s (mode=%s); accelerator=%s", ckpt, ckpt_data.get("mode"), device_name(accel)
     )
+
+    onnx_providers = ["CPUExecutionProvider"]
+    if accel.type == "cuda":
+        onnx_providers.insert(0, "CUDAExecutionProvider")
 
     tmp = ARTIFACTS_DIR / "models"
     tmp.mkdir(parents=True, exist_ok=True)
@@ -126,23 +129,26 @@ def run_benchmark(
                     log.warning("%s on %s failed: %s", backend, dname, exc)
                     continue
                 rows.append({**r, "backend": backend, "device": dname})
-            # ONNX Runtime (CPU)
-            try:
-                providers = list(dict.fromkeys([onnx_provider, "CPUExecutionProvider"]))
-                runner, _ = _onnx_runner(onnx_path, providers)
-                r = benchmark_callable(runner, bc, "cpu")
-                rows.append({**r, "backend": "onnxruntime", "device": f"cpu ({onnx_provider})"})
-            except Exception as exc:  # noqa: BLE001
-                failures.append(
-                    {
-                        "backend": "onnxruntime",
-                        "device": onnx_provider,
-                        "resolution": f"{res}x{res}",
-                        "batch_size": bs,
-                        "error": f"{type(exc).__name__}: {exc}",
-                    }
-                )
-                log.warning("onnxruntime failed: %s", exc)
+            for provider in onnx_providers:
+                try:
+                    providers = list(dict.fromkeys([provider, "CPUExecutionProvider"]))
+                    runner, session = _onnx_runner(onnx_path, providers)
+                    # ONNX Runtime silently uses the CPU when a provider cannot load.
+                    active = session.get_providers()[0]
+                    r = benchmark_callable(runner, bc, "cpu")
+                    where = "cpu" if active == "CPUExecutionProvider" else device_name(accel)
+                    rows.append({**r, "backend": "onnxruntime", "device": f"{where} ({active})"})
+                except Exception as exc:  # noqa: BLE001
+                    failures.append(
+                        {
+                            "backend": "onnxruntime",
+                            "device": provider,
+                            "resolution": f"{res}x{res}",
+                            "batch_size": bs,
+                            "error": f"{type(exc).__name__}: {exc}",
+                        }
+                    )
+                    log.warning("onnxruntime failed: %s", exc)
             log.info("res=%d batch=%d done", res, bs)
 
     onboard = onboard_verdict(rows, requirement_hz)
@@ -151,7 +157,7 @@ def run_benchmark(
         "checkpoint": ckpt,
         "mode": ckpt_data.get("mode"),
         "accelerator": device_name(accel),
-        "onnx_provider": onnx_provider,
+        "onnx_providers": onnx_providers,
         "onnxruntime_available_providers": __import__("onnxruntime").get_available_providers(),
         "iterations": iterations,
         "warmup": warmup,
@@ -163,7 +169,7 @@ def run_benchmark(
         "exports": export_meta,
         "parameter_summary": info,
         "device_note": (
-            "onnxruntime rows are CPU-only; eager and torchscript are reported on BOTH the "
+            "onnxruntime rows name the provider that ran; eager and torchscript run on both the "
             "accelerator and CPU so the comparison is not confounded by the device"
         ),
     }
