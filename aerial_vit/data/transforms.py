@@ -17,6 +17,7 @@ The output sample replaces ``image`` with a normalised ``torch.Tensor`` (3, H, W
 
 from __future__ import annotations
 
+from functools import partial
 from typing import Any
 
 import cv2
@@ -185,36 +186,46 @@ def _drop_degenerate_boxes(sample: Sample, min_area: float = 6.0) -> Sample:
 # --------------------------------------------------------------------------- #
 
 
+# Module-level functions, because data-loader workers must be able to pickle the transform.
+def _train_transform(
+    sample: Sample,
+    rng: np.random.Generator,
+    image_size: int,
+    augment: bool,
+    scale_range: tuple[float, float],
+) -> Sample:
+    size = (image_size, image_size)
+    if not augment:
+        s = resize_sample(sample, size)
+    else:
+        s = _random_scale_crop(sample, rng, scale_range, size)
+        if rng.random() < 0.5:
+            s = _flip(s, horizontal=True)
+        if rng.random() < 0.2:
+            s = _flip(s, horizontal=False)
+        if rng.random() < 0.7:
+            s = _colour_jitter(s, rng)
+    return to_tensor(_drop_degenerate_boxes(s))
+
+
+def _eval_transform(
+    sample: Sample, rng: np.random.Generator | None = None, *, image_size: int
+) -> Sample:
+    s = resize_sample(sample, (image_size, image_size))
+    return to_tensor(_drop_degenerate_boxes(s, min_area=1.0))
+
+
 def build_train_transform(
     image_size: int,
     augment: bool = True,
     scale_range: tuple[float, float] = (0.75, 1.35),
 ):
     """Return ``fn(sample, rng) -> tensorised sample`` for training."""
-
-    def _fn(sample: Sample, rng: np.random.Generator) -> Sample:
-        s = resize_sample(sample, (image_size, image_size)) if not augment else _random_scale_crop(
-            sample, rng, scale_range, (image_size, image_size)
-        )
-        if augment:
-            if rng.random() < 0.5:
-                s = _flip(s, horizontal=True)
-            if rng.random() < 0.2:
-                s = _flip(s, horizontal=False)
-            if rng.random() < 0.7:
-                s = _colour_jitter(s, rng)
-        s = _drop_degenerate_boxes(s)
-        return to_tensor(s)
-
-    return _fn
+    return partial(
+        _train_transform, image_size=image_size, augment=augment, scale_range=scale_range
+    )
 
 
 def build_eval_transform(image_size: int):
     """Deterministic resize + normalise for evaluation."""
-
-    def _fn(sample: Sample, rng: np.random.Generator | None = None) -> Sample:
-        s = resize_sample(sample, (image_size, image_size))
-        s = _drop_degenerate_boxes(s, min_area=1.0)
-        return to_tensor(s)
-
-    return _fn
+    return partial(_eval_transform, image_size=image_size)
