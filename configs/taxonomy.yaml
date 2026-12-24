@@ -38,7 +38,7 @@ sdd_class_map:
   grass: 2
   gravel: 1
   water: 5
-  rocks: 1
+  rocks: 0  # not flat, so not landable
   pool: 5
   vegetation: 4
   roof: 3

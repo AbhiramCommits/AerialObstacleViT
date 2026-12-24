@@ -76,6 +76,7 @@ def run_cell(cfg: Config, cell: dict, run_root: Path, fast: bool = False) -> dic
         "trainable_params": summary["adaptation"]["trainable_params"],
         "total_params": summary["adaptation"]["total_params"],
         "trainable_pct": summary["adaptation"]["trainable_pct"],
+        "val_score": summary["best_score"],
         "miou": ev["miou"],
         "pixel_accuracy": ev["pixel_accuracy"],
         "landing_zone_iou": ev["landing_zone_iou"],

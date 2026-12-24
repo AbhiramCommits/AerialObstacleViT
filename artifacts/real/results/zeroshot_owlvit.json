@@ -1,0 +1,181 @@
+{
+  "miou": 0.238232,
+  "pixel_accuracy": 0.440717,
+  "frequency_weighted_iou": 0.277816,
+  "per_class_iou": {
+    "background": 0.000387,
+    "paved-area": 0.356605,
+    "grass": 0.346957,
+    "roof": 0.250639,
+    "tree": 0.152418,
+    "water": 0.168482,
+    "person": 0.254823,
+    "vehicle": 0.37554
+  },
+  "classes_in_eval": 8,
+  "n_pixels": 3963904,
+  "confusion_matrix": [
+    [
+      159,
+      161794,
+      79799,
+      120489,
+      26717,
+      10044,
+      8970,
+      2150
+    ],
+    [
+      243,
+      830379,
+      153888,
+      533599,
+      35504,
+      85069,
+      39973,
+      18345
+    ],
+    [
+      146,
+      291268,
+      430010,
+      69560,
+      18597,
+      13539,
+      7123,
+      590
+    ],
+    [
+      28,
+      33208,
+      22027,
+      313970,
+      1956,
+      4115,
+      1800,
+      1483
+    ],
+    [
+      183,
+      113596,
+      138798,
+      110464,
+      84438,
+      5385,
+      1817,
+      1059
+    ],
+    [
+      0,
+      22218,
+      4594,
+      32994,
+      14562,
+      39012,
+      0,
+      0
+    ],
+    [
+      2,
+      4119,
+      5701,
+      4825,
+      912,
+      18,
+      26562,
+      812
+    ],
+    [
+      0,
+      5362,
+      3735,
+      2160,
+      0,
+      0,
+      1603,
+      22431
+    ]
+  ],
+  "class_names": [
+    "background",
+    "paved-area",
+    "grass",
+    "roof",
+    "tree",
+    "water",
+    "person",
+    "vehicle"
+  ],
+  "landing_zone_iou": 0.546162,
+  "landing_zone_f1": 0.706474,
+  "landing_zone_precision": 0.741381,
+  "landing_zone_recall": 0.674706,
+  "landing_zone_accuracy": 0.642464,
+  "landing_zone_tp": 1705545,
+  "landing_zone_fp": 594951,
+  "landing_zone_fn": 822288,
+  "landing_zone_tn": 841120,
+  "det_map": 0.124297,
+  "det_map_50": 0.212992,
+  "det_map_75": 0.128411,
+  "det_n_gt": 1982,
+  "det_n_pred": 7897,
+  "det_n_images": 79,
+  "det_eval_classes": [
+    "background",
+    "paved-area",
+    "grass",
+    "roof",
+    "tree",
+    "water",
+    "person",
+    "vehicle"
+  ],
+  "det_per_class_ap50": {
+    "background": null,
+    "paved-area": null,
+    "grass": null,
+    "roof": 0.282083,
+    "tree": 0.087359,
+    "water": null,
+    "person": 0.237298,
+    "vehicle": 0.245228
+  },
+  "det_n_gt_per_class": {
+    "background": 0,
+    "paved-area": 0,
+    "grass": 0,
+    "roof": 65,
+    "tree": 1499,
+    "water": 0,
+    "person": 335,
+    "vehicle": 83
+  },
+  "rare_classes": [
+    "person",
+    "vehicle"
+  ],
+  "rare_map": 0.139356,
+  "rare_map_50": 0.241263,
+  "rare_per_class_ap50": {
+    "person": 0.237298,
+    "vehicle": 0.245228
+  },
+  "method": "owlvit",
+  "model_id": "google/owlvit-base-patch32",
+  "trainable_params": 0,
+  "total_params": 153231879,
+  "trainable_pct": 0.0,
+  "zero_shot": true,
+  "device": "cuda:NVIDIA A40",
+  "split": "test",
+  "split_size": 79,
+  "ms_per_image": 25.363,
+  "ms_per_image_median": 25.171,
+  "total_seconds": 4.089,
+  "image_size": [
+    224,
+    224
+  ],
+  "prompt_file": "configs/prompts.yaml"
+}

@@ -1,0 +1,198 @@
+{
+  "miou": 0.694992,
+  "pixel_accuracy": 0.85467,
+  "frequency_weighted_iou": 0.758937,
+  "per_class_iou": {
+    "background": 0.401672,
+    "paved-area": 0.829674,
+    "grass": 0.870195,
+    "roof": 0.720809,
+    "tree": 0.63864,
+    "water": 0.85482,
+    "person": 0.52182,
+    "vehicle": 0.722308
+  },
+  "classes_in_eval": 8,
+  "n_pixels": 15855616,
+  "confusion_matrix": [
+    [
+      885295,
+      242090,
+      107199,
+      125945,
+      213092,
+      15404,
+      9204,
+      2565
+    ],
+    [
+      280890,
+      6074473,
+      34907,
+      195262,
+      163276,
+      20419,
+      22484,
+      14638
+    ],
+    [
+      75846,
+      61010,
+      3108733,
+      5280,
+      54417,
+      152,
+      11223,
+      15186
+    ],
+    [
+      43330,
+      93619,
+      9513,
+      1340549,
+      32749,
+      182,
+      80,
+      102
+    ],
+    [
+      177925,
+      72199,
+      82287,
+      11907,
+      1474550,
+      7505,
+      904,
+      1147
+    ],
+    [
+      6096,
+      7700,
+      161,
+      897,
+      13849,
+      426084,
+      0,
+      0
+    ],
+    [
+      17442,
+      30562,
+      5727,
+      164,
+      2041,
+      0,
+      113271,
+      2744
+    ],
+    [
+      1700,
+      7987,
+      813,
+      204,
+      1043,
+      0,
+      1223,
+      128370
+    ]
+  ],
+  "class_names": [
+    "background",
+    "paved-area",
+    "grass",
+    "roof",
+    "tree",
+    "water",
+    "person",
+    "vehicle"
+  ],
+  "landing_zone_iou": 0.859333,
+  "landing_zone_f1": 0.924345,
+  "landing_zone_precision": 0.933609,
+  "landing_zone_recall": 0.915264,
+  "landing_zone_accuracy": 0.904202,
+  "landing_zone_tp": 9279123,
+  "landing_zone_fp": 659857,
+  "landing_zone_fn": 859073,
+  "landing_zone_tn": 5057563,
+  "det_map": 0.022265,
+  "det_map_50": 0.08817,
+  "det_map_75": 0.003754,
+  "det_n_gt": 1997,
+  "det_n_pred": 6077,
+  "det_n_images": 79,
+  "det_eval_classes": [
+    "background",
+    "paved-area",
+    "grass",
+    "roof",
+    "tree",
+    "water",
+    "person",
+    "vehicle"
+  ],
+  "det_per_class_ap50": {
+    "background": null,
+    "paved-area": null,
+    "grass": null,
+    "roof": 0.07913,
+    "tree": 0.035283,
+    "water": null,
+    "person": 0.110397,
+    "vehicle": 0.127871
+  },
+  "det_n_gt_per_class": {
+    "background": 0,
+    "paved-area": 0,
+    "grass": 0,
+    "roof": 65,
+    "tree": 1514,
+    "water": 0,
+    "person": 335,
+    "vehicle": 83
+  },
+  "rare_classes": [
+    "person",
+    "vehicle"
+  ],
+  "rare_map": 0.030262,
+  "rare_map_50": 0.119134,
+  "rare_per_class_ap50": {
+    "person": 0.110397,
+    "vehicle": 0.127871
+  },
+  "run_name": "real_linear_448_s2024",
+  "checkpoint": "/root/AerialObstacleViT/artifacts/real/runs/real_linear_448_s2024/best.pt",
+  "split": "test",
+  "split_size": 79,
+  "mode": "linear",
+  "adaptation": {
+    "mode": "linear",
+    "lora_impl": null,
+    "total_params": 24140309,
+    "trainable_params": 2083733,
+    "frozen_params": 22056576,
+    "trainable_pct": 8.6318,
+    "head_params": 2083733,
+    "backbone_params": 22056576
+  },
+  "device": "cuda:NVIDIA A40",
+  "inference_seconds": 19.37,
+  "ms_per_image": 245.1838,
+  "fps": 4.079,
+  "image_size": [
+    448,
+    448
+  ],
+  "classes": [
+    "background",
+    "paved-area",
+    "grass",
+    "roof",
+    "tree",
+    "water",
+    "person",
+    "vehicle"
+  ],
+  "config_path": "configs/taxonomy.yaml"
+}

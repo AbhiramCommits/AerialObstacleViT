@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# Reproduce every artifact in this repository, in dependency order.
+# Runs every stage on synthetic scenes, in dependency order.
 #
-#   bash scripts/run_all.sh                 # full reproduction (the README run)
+#   bash scripts/run_all.sh           
 #   CONFIG=configs/smoke.yaml bash scripts/run_all.sh   # fast smoke reproduction
 #
 # Every stage writes into artifacts/ (data, runs, results) and reports/.  The
-# script stops on the first failure; nothing is faked or defaulted.
+# script stops on the first failure.
 #
 set -euo pipefail
 
@@ -30,7 +30,7 @@ print(f"python   {sys.version.split()[0]} ({platform.platform()})")
 print(f"torch    {torch.__version__}  cuda={torch.cuda.is_available()}  mps={getattr(torch.backends,'mps',None) and torch.backends.mps.is_available()}")
 PY
 
-step "1. dataset (real if available, deterministic synthetic fallback otherwise)"
+step "1. dataset"
 $PY scripts/fetch_data.py --config "$CONFIG" --force
 
 step "2. train the frozen-DINOv2 perception model ($MODE)"
@@ -51,7 +51,7 @@ BEST_RUN="$(echo "$BEST_LINE" | awk '{print $1}')"
 BEST_CKPT="$(echo "$BEST_LINE" | awk '{print $2}')"
 if [ -z "$BEST_RUN" ]; then
     BEST_RUN="$RUN_NAME"
-    BEST_CKPT="artifacts/runs/$RUN_NAME/best.pt"
+    BEST_CKPT="artifacts/${AERIALVIT_RUN_SET:+$AERIALVIT_RUN_SET/}runs/$RUN_NAME/best.pt"
 fi
 printf '    best ablation cell -> %s (%s)\n' "$BEST_RUN" "$BEST_CKPT"
 

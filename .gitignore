@@ -43,3 +43,13 @@ htmlcov/
 .idea/
 .vscode/
 *.swp
+
+# --- Real-data runs: keep results, never images (the dataset may not be redistributed) ---
+/artifacts/*/runs/
+/artifacts/*/data/
+/artifacts/*/models/
+/artifacts/*/tmp/
+/reports/*/figures/hard_case_montage.png
+/artifacts/*/results/coco/
+/artifacts/results/*
+!/artifacts/results/.gitkeep

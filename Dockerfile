@@ -3,7 +3,7 @@
 # The benchmark is deliberately runnable without a GPU: the headline comparison
 # is about *frozen foundation features vs open-vocabulary VLMs*, which is a
 # data-and-parameter-efficiency question, not a throughput question.  Latency is
-# measured separately and honestly recorded in artifacts/results/latency.json.
+# measured separately and recorded in artifacts/real/results/latency.json.
 #
 #   docker build -t aerialvit .
 #   docker run --rm aerialvit --help

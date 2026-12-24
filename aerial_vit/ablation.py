@@ -42,6 +42,7 @@ ABLATION_FIELDS = [
     "trainable_params",
     "total_params",
     "trainable_pct",
+    "val_score",
     "miou",
     "pixel_accuracy",
     "landing_zone_iou",
@@ -55,7 +56,7 @@ ABLATION_FIELDS = [
     "run_name",
 ]
 
-METRIC_FIELDS = ["miou", "landing_zone_iou", "map_50", "map_50_95", "rare_map_50"]
+METRIC_FIELDS = ["val_score", "miou", "landing_zone_iou", "map_50", "map_50_95", "rare_map_50"]
 
 
 # --------------------------------------------------------------------------- #

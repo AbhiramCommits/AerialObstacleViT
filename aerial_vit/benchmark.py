@@ -49,6 +49,14 @@ class BenchConfig:
         self.batch_size = int(batch_size)
 
 
+def _sync(device: torch.device) -> None:
+    """Wait for queued GPU work, which would otherwise not be timed."""
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    elif device.type == "mps":
+        torch.mps.synchronize()
+
+
 def benchmark_callable(
     fn: Callable[[torch.Tensor], Any],
     cfg: BenchConfig,
@@ -58,23 +66,19 @@ def benchmark_callable(
     device = torch.device(device)
     x = torch.randn(cfg.batch_size, 3, cfg.resolution, cfg.resolution, device=device)
 
-    if device.type == "cuda":
-        torch.cuda.synchronize(device)
+    _sync(device)
 
     with torch.no_grad():
         for _ in range(max(0, cfg.warmup)):
             fn(x)
-    if device.type == "cuda":
-        torch.cuda.synchronize(device)
+    _sync(device)
 
     times: list[float] = []
     for _ in range(max(1, cfg.iterations)):
-        if device.type == "cuda":
-            torch.cuda.synchronize(device)
+        _sync(device)
         t0 = time.perf_counter()
         fn(x)
-        if device.type == "cuda":
-            torch.cuda.synchronize(device)
+        _sync(device)
         times.append((time.perf_counter() - t0) * 1000.0)
 
     arr = np.asarray(times, np.float64)

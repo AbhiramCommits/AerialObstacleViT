@@ -1,0 +1,1001 @@
+{
+  "checkpoint": "/root/AerialObstacleViT/artifacts/real/runs/ablation/full_f100_s1337/best.pt",
+  "mode": "full",
+  "device": "cuda:NVIDIA A40",
+  "n_val_frames": 40,
+  "n_test_frames": 79,
+  "top_k": 24,
+  "ranking_key": "entropy_mean",
+  "hard_frames": [
+    "126",
+    "139",
+    "149",
+    "134",
+    "128",
+    "251",
+    "236",
+    "135",
+    "239",
+    "233",
+    "238",
+    "258",
+    "240",
+    "243",
+    "136",
+    "232",
+    "140",
+    "137",
+    "123",
+    "147",
+    "122",
+    "124",
+    "246",
+    "252"
+  ],
+  "hard_frame_uncertainty": {
+    "126": {
+      "entropy_mean": 0.8465996584371103,
+      "entropy_p95": 1.6898876065869133,
+      "entropy_normalized": 0.4071283762818365,
+      "margin_mean": 0.5755314098071339,
+      "confidence_mean": 0.7078711414226802,
+      "confidence_p05": 0.32305239886045456,
+      "mc_variance": 0.0004588227020576596,
+      "knn_ood": 0.3733532847938382
+    },
+    "139": {
+      "entropy_mean": 0.781338319867271,
+      "entropy_p95": 1.7236264375400165,
+      "entropy_normalized": 0.37574430644300877,
+      "margin_mean": 0.6227441547178381,
+      "confidence_mean": 0.7410518085715903,
+      "confidence_p05": 0.32529589533805847,
+      "mc_variance": 0.00027302835951559246,
+      "knn_ood": 0.33467235470079393
+    },
+    "149": {
+      "entropy_mean": 0.7246603809864189,
+      "entropy_p95": 1.6096064001875798,
+      "entropy_normalized": 0.34848797932593795,
+      "margin_mean": 0.627879122435235,
+      "confidence_mean": 0.7544976011680662,
+      "confidence_p05": 0.36021415889263153,
+      "mc_variance": 0.0006906002527102828,
+      "knn_ood": 0.3523682607328612
+    },
+    "134": {
+      "entropy_mean": 0.6774070198018995,
+      "entropy_p95": 1.7538249558303523,
+      "entropy_normalized": 0.3257639160438575,
+      "margin_mean": 0.6871490098854388,
+      "confidence_mean": 0.7783355514441108,
+      "confidence_p05": 0.3077385649085045,
+      "mc_variance": 0.00042229113751091063,
+      "knn_ood": 0.331904072727182
+    },
+    "128": {
+      "entropy_mean": 0.6706844049206884,
+      "entropy_p95": 1.749502162043805,
+      "entropy_normalized": 0.32253102166021425,
+      "margin_mean": 0.6844485783966504,
+      "confidence_mean": 0.7804660791138006,
+      "confidence_p05": 0.31848178803920746,
+      "mc_variance": 0.0003392659709788859,
+      "knn_ood": 0.38888015615400623
+    },
+    "251": {
+      "entropy_mean": 0.6269445544566642,
+      "entropy_p95": 1.6975796533408352,
+      "entropy_normalized": 0.3014965998756567,
+      "margin_mean": 0.699575129729488,
+      "confidence_mean": 0.7939131483462358,
+      "confidence_p05": 0.34070730209350586,
+      "mc_variance": 0.00024080899311229587,
+      "knn_ood": 0.32590645727219
+    },
+    "236": {
+      "entropy_mean": 0.6230666208550568,
+      "entropy_p95": 1.7354051275613498,
+      "entropy_normalized": 0.2996317080170115,
+      "margin_mean": 0.7103034163638534,
+      "confidence_mean": 0.800361220251498,
+      "confidence_p05": 0.32420313358306885,
+      "mc_variance": 0.0003187840629834682,
+      "knn_ood": 0.338423408603096
+    },
+    "135": {
+      "entropy_mean": 0.6208969514160002,
+      "entropy_p95": 1.4242340160165308,
+      "entropy_normalized": 0.29858831757031323,
+      "margin_mean": 0.6527410866968179,
+      "confidence_mean": 0.7875311257197684,
+      "confidence_p05": 0.43467430770397186,
+      "mc_variance": 0.0007021483033895493,
+      "knn_ood": 0.4534571154047253
+    },
+    "239": {
+      "entropy_mean": 0.6204242499796662,
+      "entropy_p95": 1.497095338749923,
+      "entropy_normalized": 0.29836099623097295,
+      "margin_mean": 0.6771910084983062,
+      "confidence_mean": 0.7949144189449132,
+      "confidence_p05": 0.3981800898909569,
+      "mc_variance": 0.0005242648767307401,
+      "knn_ood": 0.3538969833205166
+    },
+    "233": {
+      "entropy_mean": 0.6156976139118082,
+      "entropy_p95": 1.4036353932311547,
+      "entropy_normalized": 0.2960879647592445,
+      "margin_mean": 0.687918379238811,
+      "confidence_mean": 0.7986886465223506,
+      "confidence_p05": 0.41030294448137283,
+      "mc_variance": 0.00046101940097287297,
+      "knn_ood": 0.42054128819695735
+    },
+    "238": {
+      "entropy_mean": 0.6006501251111951,
+      "entropy_p95": 1.731642565754612,
+      "entropy_normalized": 0.28885165226908555,
+      "margin_mean": 0.704720745195362,
+      "confidence_mean": 0.8016225109892489,
+      "confidence_p05": 0.3377631679177284,
+      "mc_variance": 0.0003410250064916909,
+      "knn_ood": 0.3340729993145962
+    },
+    "258": {
+      "entropy_mean": 0.5917130876284051,
+      "entropy_p95": 1.5676426439994264,
+      "entropy_normalized": 0.2845538457168656,
+      "margin_mean": 0.6941775955337909,
+      "confidence_mean": 0.7999046899791693,
+      "confidence_p05": 0.3781900033354759,
+      "mc_variance": 0.0006023074383847415,
+      "knn_ood": 0.27969757423851593
+    },
+    "240": {
+      "entropy_mean": 0.5852531665812678,
+      "entropy_p95": 1.3743658398909284,
+      "entropy_normalized": 0.2814472803637859,
+      "margin_mean": 0.7155409415596656,
+      "confidence_mean": 0.81577247047526,
+      "confidence_p05": 0.42987198382616043,
+      "mc_variance": 0.00031811135704629123,
+      "knn_ood": 0.26422831833328253
+    },
+    "243": {
+      "entropy_mean": 0.5738893847473703,
+      "entropy_p95": 1.3071252956703237,
+      "entropy_normalized": 0.27598245646461655,
+      "margin_mean": 0.6848533880403308,
+      "confidence_mean": 0.8098725351458653,
+      "confidence_p05": 0.45909537374973297,
+      "mc_variance": 0.0006838865228928626,
+      "knn_ood": 0.4179325268682123
+    },
+    "136": {
+      "entropy_mean": 0.5668572910920556,
+      "entropy_p95": 1.465344117302982,
+      "entropy_normalized": 0.27260073425008674,
+      "margin_mean": 0.7290674269351946,
+      "confidence_mean": 0.8218410848800274,
+      "confidence_p05": 0.4289727061986923,
+      "mc_variance": 0.0005227434448897839,
+      "knn_ood": 0.35839376625045966
+    },
+    "232": {
+      "entropy_mean": 0.5619320827972988,
+      "entropy_p95": 1.4182971819879868,
+      "entropy_normalized": 0.2702322097226898,
+      "margin_mean": 0.6998976299680658,
+      "confidence_mean": 0.8106252754238382,
+      "confidence_p05": 0.40670163184404373,
+      "mc_variance": 0.00044199524563737214,
+      "knn_ood": 0.3817609951440991
+    },
+    "140": {
+      "entropy_mean": 0.5297497441358631,
+      "entropy_p95": 1.458920064635205,
+      "entropy_normalized": 0.25475577625900236,
+      "margin_mean": 0.7288043921231613,
+      "confidence_mean": 0.8264305952844941,
+      "confidence_p05": 0.4197346195578575,
+      "mc_variance": 0.0003558015450835228,
+      "knn_ood": 0.349738348263282
+    },
+    "137": {
+      "entropy_mean": 0.5130102895600094,
+      "entropy_p95": 1.3941332216955886,
+      "entropy_normalized": 0.2467058002244122,
+      "margin_mean": 0.7700455277366479,
+      "confidence_mean": 0.8487047372505838,
+      "confidence_p05": 0.46923333406448364,
+      "mc_variance": 0.00030323961982503533,
+      "knn_ood": 0.3670458370519679
+    },
+    "123": {
+      "entropy_mean": 0.5103672716898152,
+      "entropy_p95": 1.3844132449133992,
+      "entropy_normalized": 0.2454347772996422,
+      "margin_mean": 0.754972795595549,
+      "confidence_mean": 0.8440295124200187,
+      "confidence_p05": 0.4695736691355705,
+      "mc_variance": 0.000532422389369458,
+      "knn_ood": 0.31262316603122126
+    },
+    "147": {
+      "entropy_mean": 0.5098429802903804,
+      "entropy_p95": 1.3515437343244203,
+      "entropy_normalized": 0.2451826464323272,
+      "margin_mean": 0.7183004833893957,
+      "confidence_mean": 0.8257476754292932,
+      "confidence_p05": 0.43606049567461014,
+      "mc_variance": 0.0007828097441233695,
+      "knn_ood": 0.3721595018477667
+    },
+    "122": {
+      "entropy_mean": 0.5092837980005521,
+      "entropy_p95": 1.4981360349047474,
+      "entropy_normalized": 0.24491373659349777,
+      "margin_mean": 0.7627527098298703,
+      "confidence_mean": 0.8423868617582211,
+      "confidence_p05": 0.4190935119986534,
+      "mc_variance": 0.0002531268692109734,
+      "knn_ood": 0.33612397945576217
+    },
+    "124": {
+      "entropy_mean": 0.5080974499338474,
+      "entropy_p95": 1.5030473819044161,
+      "entropy_normalized": 0.24434322376929668,
+      "margin_mean": 0.772374464588151,
+      "confidence_mean": 0.8443914937426821,
+      "confidence_p05": 0.4181608408689499,
+      "mc_variance": 0.00023831032740417868,
+      "knn_ood": 0.3339963846270114
+    },
+    "246": {
+      "entropy_mean": 0.5043684162672029,
+      "entropy_p95": 1.5009099479328234,
+      "entropy_normalized": 0.24254993764323798,
+      "margin_mean": 0.7489227818641524,
+      "confidence_mean": 0.8337275920773153,
+      "confidence_p05": 0.4028381407260895,
+      "mc_variance": 0.00021479924907907844,
+      "knn_ood": 0.3277697949536977
+    },
+    "252": {
+      "entropy_mean": 0.5026491277498675,
+      "entropy_p95": 1.484968643774221,
+      "entropy_normalized": 0.24172313463729897,
+      "margin_mean": 0.7631503333340628,
+      "confidence_mean": 0.8433676818275838,
+      "confidence_p05": 0.4307405948638916,
+      "mc_variance": 0.0004757401766255498,
+      "knn_ood": 0.3427486459702392
+    }
+  },
+  "uncertainty_summary": {
+    "val": {
+      "entropy_mean": {
+        "mean": 0.510257,
+        "p95": 0.727494
+      },
+      "margin_mean": {
+        "mean": 0.752449,
+        "p95": 0.924647
+      },
+      "confidence_mean": {
+        "mean": 0.837779,
+        "p95": 0.950552
+      },
+      "mc_variance": {
+        "mean": 0.000393,
+        "p95": 0.000787
+      },
+      "knn_ood": {
+        "mean": 0.342024,
+        "p95": 0.434281
+      }
+    },
+    "test": {
+      "entropy_mean": {
+        "mean": 0.51378,
+        "p95": 0.797266
+      },
+      "margin_mean": {
+        "mean": 0.746662,
+        "p95": 0.926407
+      },
+      "confidence_mean": {
+        "mean": 0.835032,
+        "p95": 0.949631
+      },
+      "mc_variance": {
+        "mean": 0.000432,
+        "p95": 0.000961
+      },
+      "knn_ood": {
+        "mean": 0.347165,
+        "p95": 0.407037
+      }
+    }
+  },
+  "clustering": {
+    "k": 6,
+    "silhouette": 0.150574,
+    "k_scores": {
+      "2": 0.097012,
+      "3": 0.098713,
+      "4": 0.113369,
+      "5": 0.143826,
+      "6": 0.150574
+    },
+    "labels": [
+      2,
+      2,
+      1,
+      0,
+      1,
+      2,
+      0,
+      3,
+      1,
+      5,
+      0,
+      2,
+      4,
+      3,
+      3,
+      4,
+      1,
+      2,
+      3,
+      1,
+      3,
+      3,
+      1,
+      2
+    ]
+  },
+  "clusters": {
+    "0": {
+      "cluster": 0,
+      "n_frames": 3,
+      "tags": [
+        "low-contrast/haze",
+        "altitude-shift (zoomed-in)"
+      ],
+      "tag": "low-contrast/haze",
+      "z_scores": {
+        "glare": -0.0941,
+        "contrast": -1.1324,
+        "occlusion": 0.8223,
+        "median_instance_area": 0.9461,
+        "instance_density": -0.4547,
+        "altitude_ratio": 0.9461,
+        "boundary_ambiguity": 0.7156
+      },
+      "means": {
+        "glare": 0.003554,
+        "contrast": 0.160557,
+        "occlusion": 0.582377,
+        "median_instance_area": 874.31809,
+        "instance_density": 2.524447,
+        "altitude_ratio": 3.517833,
+        "boundary_ambiguity": 0.337164
+      },
+      "stds": {
+        "glare": 0.002474,
+        "contrast": 0.012522,
+        "occlusion": 0.134705,
+        "median_instance_area": 669.739523,
+        "instance_density": 0.571477,
+        "altitude_ratio": 2.694708,
+        "boundary_ambiguity": 0.040929
+      },
+      "split_means": {
+        "glare": 0.004223,
+        "contrast": 0.216554,
+        "occlusion": 0.441108,
+        "median_instance_area": 447.901234,
+        "instance_density": 5.206673,
+        "altitude_ratio": 1.802138,
+        "boundary_ambiguity": 0.302874
+      },
+      "frames": [
+        "134",
+        "236",
+        "238"
+      ],
+      "test_frames": [
+        "514",
+        "535",
+        "018",
+        "023"
+      ]
+    },
+    "1": {
+      "cluster": 1,
+      "n_frames": 6,
+      "tags": [
+        "dense-objects",
+        "small-object"
+      ],
+      "tag": "dense-objects",
+      "z_scores": {
+        "glare": -0.3404,
+        "contrast": 0.3593,
+        "occlusion": 0.0084,
+        "median_instance_area": -0.8254,
+        "instance_density": 1.3359,
+        "altitude_ratio": -0.8254,
+        "boundary_ambiguity": -0.1742
+      },
+      "means": {
+        "glare": 0.001804,
+        "contrast": 0.234321,
+        "occlusion": 0.442559,
+        "median_instance_area": 75.874168,
+        "instance_density": 13.087266,
+        "altitude_ratio": 0.305281,
+        "boundary_ambiguity": 0.294529
+      },
+      "stds": {
+        "glare": 0.001824,
+        "contrast": 0.024305,
+        "occlusion": 0.113095,
+        "median_instance_area": 82.153965,
+        "instance_density": 7.061906,
+        "altitude_ratio": 0.330548,
+        "boundary_ambiguity": 0.035819
+      },
+      "split_means": {
+        "glare": 0.004223,
+        "contrast": 0.216554,
+        "occlusion": 0.441108,
+        "median_instance_area": 447.901234,
+        "instance_density": 5.206673,
+        "altitude_ratio": 1.802138,
+        "boundary_ambiguity": 0.302874
+      },
+      "frames": [
+        "149",
+        "128",
+        "239",
+        "140",
+        "147",
+        "246"
+      ],
+      "test_frames": [
+        "454",
+        "455",
+        "458",
+        "460",
+        "470",
+        "474",
+        "475",
+        "513",
+        "518",
+        "525",
+        "526",
+        "531",
+        "533",
+        "536",
+        "538",
+        "002",
+        "004",
+        "005",
+        "011",
+        "013",
+        "022",
+        "038",
+        "040",
+        "041",
+        "043",
+        "044",
+        "045",
+        "047",
+        "049",
+        "051",
+        "053",
+        "055",
+        "057",
+        "060"
+      ]
+    },
+    "2": {
+      "cluster": 2,
+      "n_frames": 6,
+      "tags": [
+        "boundary-ambiguity",
+        "low-contrast/haze"
+      ],
+      "tag": "boundary-ambiguity",
+      "z_scores": {
+        "glare": 0.4514,
+        "contrast": -0.5509,
+        "occlusion": -0.1101,
+        "median_instance_area": -0.2011,
+        "instance_density": -0.4322,
+        "altitude_ratio": -0.2011,
+        "boundary_ambiguity": 0.6254
+      },
+      "means": {
+        "glare": 0.007431,
+        "contrast": 0.189313,
+        "occlusion": 0.422187,
+        "median_instance_area": 357.253867,
+        "instance_density": 2.657313,
+        "altitude_ratio": 1.437417,
+        "boundary_ambiguity": 0.332843
+      },
+      "stds": {
+        "glare": 0.01133,
+        "contrast": 0.020903,
+        "occlusion": 0.088734,
+        "median_instance_area": 302.969797,
+        "instance_density": 0.967277,
+        "altitude_ratio": 1.219004,
+        "boundary_ambiguity": 0.05279
+      },
+      "split_means": {
+        "glare": 0.004223,
+        "contrast": 0.216554,
+        "occlusion": 0.441108,
+        "median_instance_area": 447.901234,
+        "instance_density": 5.206673,
+        "altitude_ratio": 1.802138,
+        "boundary_ambiguity": 0.302874
+      },
+      "frames": [
+        "126",
+        "139",
+        "251",
+        "258",
+        "137",
+        "252"
+      ],
+      "test_frames": [
+        "461",
+        "467",
+        "476",
+        "532",
+        "003",
+        "008",
+        "015",
+        "016",
+        "021",
+        "035",
+        "056",
+        "058"
+      ]
+    },
+    "3": {
+      "cluster": 3,
+      "n_frames": 6,
+      "tags": [
+        "altitude-shift (zoomed-in)",
+        "glare"
+      ],
+      "tag": "altitude-shift (zoomed-in)",
+      "z_scores": {
+        "glare": 0.1322,
+        "contrast": 0.8107,
+        "occlusion": 0.1023,
+        "median_instance_area": 0.2307,
+        "instance_density": -0.5054,
+        "altitude_ratio": 0.2307,
+        "boundary_ambiguity": -0.7153
+      },
+      "means": {
+        "glare": 0.005162,
+        "contrast": 0.256642,
+        "occlusion": 0.45868,
+        "median_instance_area": 551.871857,
+        "instance_density": 2.2255,
+        "altitude_ratio": 2.220465,
+        "boundary_ambiguity": 0.2686
+      },
+      "stds": {
+        "glare": 0.006637,
+        "contrast": 0.039465,
+        "occlusion": 0.243725,
+        "median_instance_area": 257.232961,
+        "instance_density": 1.198095,
+        "altitude_ratio": 1.034981,
+        "boundary_ambiguity": 0.038302
+      },
+      "split_means": {
+        "glare": 0.004223,
+        "contrast": 0.216554,
+        "occlusion": 0.441108,
+        "median_instance_area": 447.901234,
+        "instance_density": 5.206673,
+        "altitude_ratio": 1.802138,
+        "boundary_ambiguity": 0.302874
+      },
+      "frames": [
+        "135",
+        "243",
+        "136",
+        "123",
+        "122",
+        "124"
+      ],
+      "test_frames": [
+        "451",
+        "457",
+        "462",
+        "463",
+        "472",
+        "473",
+        "512",
+        "517",
+        "521",
+        "524",
+        "537",
+        "540",
+        "000",
+        "001",
+        "014",
+        "019",
+        "026",
+        "028",
+        "031",
+        "042",
+        "052",
+        "059"
+      ]
+    },
+    "4": {
+      "cluster": 4,
+      "n_frames": 2,
+      "tags": [
+        "altitude-shift (zoomed-in)"
+      ],
+      "tag": "altitude-shift (zoomed-in)",
+      "z_scores": {
+        "glare": -0.2927,
+        "contrast": 0.9677,
+        "occlusion": -1.2833,
+        "median_instance_area": 0.3719,
+        "instance_density": -0.1394,
+        "altitude_ratio": 0.3719,
+        "boundary_ambiguity": -0.3171
+      },
+      "means": {
+        "glare": 0.002142,
+        "contrast": 0.264404,
+        "occlusion": 0.220643,
+        "median_instance_area": 615.533463,
+        "instance_density": 4.384566,
+        "altitude_ratio": 2.476609,
+        "boundary_ambiguity": 0.28768
+      },
+      "stds": {
+        "glare": 0.002142,
+        "contrast": 0.012701,
+        "occlusion": 0.077912,
+        "median_instance_area": 594.133408,
+        "instance_density": 2.59088,
+        "altitude_ratio": 2.390505,
+        "boundary_ambiguity": 0.000658
+      },
+      "split_means": {
+        "glare": 0.004223,
+        "contrast": 0.216554,
+        "occlusion": 0.441108,
+        "median_instance_area": 447.901234,
+        "instance_density": 5.206673,
+        "altitude_ratio": 1.802138,
+        "boundary_ambiguity": 0.302874
+      },
+      "frames": [
+        "240",
+        "232"
+      ],
+      "test_frames": [
+        "452",
+        "515",
+        "006"
+      ]
+    },
+    "5": {
+      "cluster": 5,
+      "n_frames": 1,
+      "tags": [
+        "low-contrast/haze",
+        "altitude-shift (zoomed-in)"
+      ],
+      "tag": "low-contrast/haze",
+      "z_scores": {
+        "glare": -0.5914,
+        "contrast": -2.2525,
+        "occlusion": 0.0961,
+        "median_instance_area": 1.193,
+        "instance_density": -0.7475,
+        "altitude_ratio": 1.193,
+        "boundary_ambiguity": 0.0716
+      },
+      "means": {
+        "glare": 2e-05,
+        "contrast": 0.105171,
+        "occlusion": 0.457616,
+        "median_instance_area": 985.60907,
+        "instance_density": 0.797194,
+        "altitude_ratio": 3.965614,
+        "boundary_ambiguity": 0.306307
+      },
+      "stds": {
+        "glare": 0.0,
+        "contrast": 0.0,
+        "occlusion": 0.0,
+        "median_instance_area": 0.0,
+        "instance_density": 0.0,
+        "altitude_ratio": 0.0,
+        "boundary_ambiguity": 0.0
+      },
+      "split_means": {
+        "glare": 0.004223,
+        "contrast": 0.216554,
+        "occlusion": 0.441108,
+        "median_instance_area": 447.901234,
+        "instance_density": 5.206673,
+        "altitude_ratio": 1.802138,
+        "boundary_ambiguity": 0.302874
+      },
+      "frames": [
+        "233"
+      ],
+      "test_frames": [
+        "464",
+        "465",
+        "529",
+        "530"
+      ]
+    }
+  },
+  "per_cluster": [
+    {
+      "cluster": 0,
+      "tag": "low-contrast/haze",
+      "tags": "low-contrast/haze;altitude-shift (zoomed-in)",
+      "n_frames": 4,
+      "miou": 0.348378,
+      "split_miou": 0.518777,
+      "delta_miou": -0.170399,
+      "landing_zone_iou": 0.68414,
+      "split_landing_zone_iou": 0.778058,
+      "delta_landing_zone_iou": -0.093918,
+      "map_50": 0.06323,
+      "split_map_50": 0.025932,
+      "delta_map_50": 0.037298
+    },
+    {
+      "cluster": 1,
+      "tag": "dense-objects",
+      "tags": "dense-objects;small-object",
+      "n_frames": 34,
+      "miou": 0.349466,
+      "split_miou": 0.518777,
+      "delta_miou": -0.169311,
+      "landing_zone_iou": 0.709733,
+      "split_landing_zone_iou": 0.778058,
+      "delta_landing_zone_iou": -0.068325,
+      "map_50": 0.021741,
+      "split_map_50": 0.025932,
+      "delta_map_50": -0.004191
+    },
+    {
+      "cluster": 2,
+      "tag": "boundary-ambiguity",
+      "tags": "boundary-ambiguity;low-contrast/haze",
+      "n_frames": 12,
+      "miou": 0.374102,
+      "split_miou": 0.518777,
+      "delta_miou": -0.144675,
+      "landing_zone_iou": 0.789183,
+      "split_landing_zone_iou": 0.778058,
+      "delta_landing_zone_iou": 0.011125,
+      "map_50": 0.034248,
+      "split_map_50": 0.025932,
+      "delta_map_50": 0.008316
+    },
+    {
+      "cluster": 3,
+      "tag": "altitude-shift (zoomed-in)",
+      "tags": "altitude-shift (zoomed-in);glare",
+      "n_frames": 22,
+      "miou": 0.428892,
+      "split_miou": 0.518777,
+      "delta_miou": -0.089885,
+      "landing_zone_iou": 0.790745,
+      "split_landing_zone_iou": 0.778058,
+      "delta_landing_zone_iou": 0.012687,
+      "map_50": 0.015193,
+      "split_map_50": 0.025932,
+      "delta_map_50": -0.010739
+    },
+    {
+      "cluster": 4,
+      "tag": "altitude-shift (zoomed-in)",
+      "tags": "altitude-shift (zoomed-in)",
+      "n_frames": 3,
+      "miou": 0.438645,
+      "split_miou": 0.518777,
+      "delta_miou": -0.080132,
+      "landing_zone_iou": 0.669454,
+      "split_landing_zone_iou": 0.778058,
+      "delta_landing_zone_iou": -0.108604,
+      "map_50": 0.024257,
+      "split_map_50": 0.025932,
+      "delta_map_50": -0.001675
+    },
+    {
+      "cluster": 5,
+      "tag": "low-contrast/haze",
+      "tags": "low-contrast/haze;altitude-shift (zoomed-in)",
+      "n_frames": 4,
+      "miou": 0.260423,
+      "split_miou": 0.518777,
+      "delta_miou": -0.258354,
+      "landing_zone_iou": 0.89596,
+      "split_landing_zone_iou": 0.778058,
+      "delta_landing_zone_iou": 0.117902,
+      "map_50": 0.0,
+      "split_map_50": 0.025932,
+      "delta_map_50": -0.025932
+    }
+  ],
+  "split_metrics": {
+    "miou": 0.518777,
+    "landing_zone_iou": 0.778058,
+    "map_50": 0.025932
+  },
+  "figures": [
+    "/root/AerialObstacleViT/reports/real/figures/hard_case_clusters.png",
+    "/root/AerialObstacleViT/reports/real/figures/hard_case_montage.png"
+  ],
+  "retrain": {
+    "performed": true,
+    "repeat": 3,
+    "n_hard_frames_added": 24,
+    "base_train_size": 280,
+    "augmented_train_size": 352,
+    "mode": "full",
+    "epochs_per_run": 8,
+    "train_seconds_control": 19.731,
+    "train_seconds_hard": 24.31,
+    "trainable_params": 24140309,
+    "before": {
+      "miou": 0.518777,
+      "landing_zone_iou": 0.778058,
+      "map_50": 0.025932
+    },
+    "control": {
+      "miou": 0.520208,
+      "landing_zone_iou": 0.796778,
+      "map_50": 0.039104
+    },
+    "after": {
+      "miou": 0.552694,
+      "landing_zone_iou": 0.797645,
+      "map_50": 0.023503
+    },
+    "delta": {
+      "miou": 0.033917,
+      "map_50": -0.002429,
+      "landing_zone_iou": 0.019587
+    },
+    "delta_vs_control": {
+      "miou": 0.032486,
+      "map_50": -0.015601,
+      "landing_zone_iou": 0.000867
+    },
+    "per_cluster": [
+      {
+        "cluster": 0,
+        "tag": "low-contrast/haze",
+        "n_frames": 4,
+        "miou_before": 0.414663,
+        "miou_control": 0.409293,
+        "miou_after": 0.419303,
+        "delta_miou": 0.00464,
+        "delta_miou_vs_control": 0.01001,
+        "map_50_before": 0.06323,
+        "map_50_control": 0.055382,
+        "map_50_after": 0.027051,
+        "delta_map_50": -0.036179,
+        "delta_map_50_vs_control": -0.028331
+      },
+      {
+        "cluster": 1,
+        "tag": "dense-objects",
+        "n_frames": 34,
+        "miou_before": 0.439021,
+        "miou_control": 0.437131,
+        "miou_after": 0.499996,
+        "delta_miou": 0.060975,
+        "delta_miou_vs_control": 0.062865,
+        "map_50_before": 0.021741,
+        "map_50_control": 0.047703,
+        "map_50_after": 0.027708,
+        "delta_map_50": 0.005967,
+        "delta_map_50_vs_control": -0.019995
+      },
+      {
+        "cluster": 2,
+        "tag": "boundary-ambiguity",
+        "n_frames": 12,
+        "miou_before": 0.458789,
+        "miou_control": 0.39348,
+        "miou_after": 0.428914,
+        "delta_miou": -0.029875,
+        "delta_miou_vs_control": 0.035434,
+        "map_50_before": 0.034248,
+        "map_50_control": 0.038743,
+        "map_50_after": 0.031793,
+        "delta_map_50": -0.002455,
+        "delta_map_50_vs_control": -0.00695
+      },
+      {
+        "cluster": 3,
+        "tag": "altitude-shift (zoomed-in)",
+        "n_frames": 22,
+        "miou_before": 0.490925,
+        "miou_control": 0.528211,
+        "miou_after": 0.52873,
+        "delta_miou": 0.037805,
+        "delta_miou_vs_control": 0.000519,
+        "map_50_before": 0.015193,
+        "map_50_control": 0.011589,
+        "map_50_after": 0.009042,
+        "delta_map_50": -0.006151,
+        "delta_map_50_vs_control": -0.002547
+      },
+      {
+        "cluster": 4,
+        "tag": "altitude-shift (zoomed-in)",
+        "n_frames": 3,
+        "miou_before": 0.532114,
+        "miou_control": 0.575259,
+        "miou_after": 0.536437,
+        "delta_miou": 0.004323,
+        "delta_miou_vs_control": -0.038822,
+        "map_50_before": 0.024257,
+        "map_50_control": 0.006303,
+        "map_50_after": 0.017739,
+        "delta_map_50": -0.006518,
+        "delta_map_50_vs_control": 0.011436
+      },
+      {
+        "cluster": 5,
+        "tag": "low-contrast/haze",
+        "n_frames": 4,
+        "miou_before": 0.216461,
+        "miou_control": 0.284661,
+        "miou_after": 0.248187,
+        "delta_miou": 0.031726,
+        "delta_miou_vs_control": -0.036474,
+        "map_50_before": 0.0,
+        "map_50_control": 0.0,
+        "map_50_after": 0.013861,
+        "delta_map_50": 0.013861,
+        "delta_map_50_vs_control": 0.013861
+      }
+    ],
+    "test_split_unchanged": true,
+    "note": "hard frames are mined from the validation split; the test split is never used for training. 'control' is the same warm-start + same epochs trained WITHOUT the hard frames, so delta_vs_control isolates the effect of the hard examples themselves."
+  },
+  "config": {
+    "backbone": "facebook/dinov2-small",
+    "seg_head": "conv",
+    "mode": "full",
+    "mc_dropout_samples": 8,
+    "cluster_k_range": [
+      2,
+      6
+    ],
+    "seed": 1337
+  }
+}

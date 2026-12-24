@@ -6,7 +6,7 @@ Two sources feed the same on-disk layout:
   official ``class_dict.csv`` and its colour-coded label images, remaps the 20+
   native classes onto the canonical 8-class taxonomy in ``configs/taxonomy.yaml``,
   and writes canonical index PNGs.
-* **Synthetic fallback** (``synthetic.py``), written directly in canonical form.
+* **Synthetic scenes** (``synthetic.py``), written directly in canonical form.
 
 Both land in the layout::
 
@@ -25,9 +25,11 @@ from __future__ import annotations
 
 import csv
 import json
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Sequence
+from xml.etree import ElementTree
 
 import cv2
 import numpy as np
@@ -37,6 +39,9 @@ from torch.utils.data import Dataset
 from aerial_vit.config import ARTIFACTS_DIR, REPO_ROOT, Config, DataCfg
 from aerial_vit.data.synthetic import PALETTE
 from aerial_vit.data.transforms import build_eval_transform, build_train_transform
+from aerial_vit.utils.logging import get_logger
+
+log = get_logger("aerialvit.data")
 
 MANIFEST_NAME = "data_manifest.json"
 
@@ -257,18 +262,62 @@ def _parse_class_dict(path: Path) -> dict[tuple[int, int, int], str]:
     return lookup
 
 
-def _find_sdd(root: Path) -> tuple[Path | None, Path | None, Path | None]:
-    """Locate (images_dir, labels_dir, class_dict) inside a possibly nested root."""
-    candidates = [root] + [p for p in root.rglob("*") if p.is_dir()][:200]
-    img_dir = lbl_dir = dict_path = None
-    for c in candidates:
-        if img_dir is None and c.name in {"images", "image", "original_images"}:
-            img_dir = c
-        if lbl_dir is None and c.name in {"label_images_semantic", "labels", "label_images", "gt"}:
-            lbl_dir = c
-        if dict_path is None and c.name == "class_dict.csv":
-            dict_path = c
-    return img_dir, lbl_dir, dict_path
+def _find_sdd(root: Path) -> tuple[Path, Path, Path, Path]:
+    """Locate (images, label images, LabelMe polygons, class_dict.csv) under ``root``."""
+    for dict_path in root.rglob("class_dict.csv"):
+        gt = dict_path.parent
+        image_dirs = [d for d in (a / "images" for a in gt.parents) if d.is_dir()]
+        labels, polygons = gt / "label_images", gt / "label_me_xml"
+        if image_dirs and labels.is_dir() and polygons.is_dir():
+            return image_dirs[0], labels, polygons, dict_path
+    raise RuntimeError(f"no Semantic Drone Dataset (v1.1 layout) under {root}")
+
+
+def block_splits(
+    names: Sequence[str], n_train: int, n_val: int, n_test: int, seed: int, block: int = 20
+) -> dict[str, list[str]]:
+    """Split a flight sequence in blocks of consecutive images.
+
+    Neighbouring images show the same garden, so a random split would test on scenes that
+    were seen in training.
+    """
+    names = sorted(names)
+    blocks = [names[i : i + block] for i in range(0, len(names), block)]
+    order = np.random.default_rng(seed).permutation(len(blocks))
+    shuffled = [name for i in order for name in blocks[i]]
+    return {
+        "train": shuffled[:n_train],
+        "val": shuffled[n_train : n_train + n_val],
+        "test": shuffled[n_train + n_val : n_train + n_val + n_test],
+    }
+
+
+# Annotated as separate objects. Walls, windows and doors are parts of a building, and
+# ground classes are regions.
+OBJECT_CLASSES = (
+    "roof", "tree", "bald-tree", "vegetation", "person", "dog", "car", "bicycle",
+)  # fmt: skip
+
+
+def _polygon_boxes(
+    xml_path: Path, class_map: dict[str, int], size: tuple[int, int], scale: float
+) -> list[dict[str, Any]]:
+    """Boxes around the annotated polygons, scaled and clipped to ``size`` (h, w)."""
+    out = []
+    for obj in ElementTree.parse(xml_path).getroot().iter("object"):
+        name = (obj.findtext("name") or "").strip()
+        if name not in OBJECT_CLASSES or obj.findtext("deleted") == "1":
+            continue
+        pts = np.array(
+            [[float(p.findtext("x")), float(p.findtext("y"))] for p in obj.iter("pt")]
+        ).reshape(-1, 2)
+        if len(pts) < 3:
+            continue
+        pts = np.clip(pts * scale, 0, [size[1], size[0]])
+        (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
+        if (x1 - x0) * (y1 - y0) >= 12:
+            out.append({"class": class_map[name], "bbox": [float(v) for v in (x0, y0, x1, y1)]})
+    return out
 
 
 def prepare_semantic_drone(
@@ -279,62 +328,55 @@ def prepare_semantic_drone(
     n_val: int,
     n_test: int,
     seed: int = 1337,
+    max_side: int = 1024,
 ) -> dict[str, Any]:
     """Convert a Semantic Drone Dataset tree into the canonical layout.
 
-    Raises ``RuntimeError`` if the tree does not look like the real dataset, so
-    ``fetch_data.py`` can fall back to the synthetic generator *honestly*.
+    Images are stored with their longer side reduced from 6000 to ``max_side`` pixels.
+    Raises ``RuntimeError`` if the tree does not look like the dataset.
     """
-    src, out_root = Path(src), Path(out_root)
-    img_dir, lbl_dir, dict_path = _find_sdd(src)
-    if img_dir is None or lbl_dir is None:
-        raise RuntimeError(f"could not find images/labels under {src}")
-    if dict_path is None:
-        raise RuntimeError(f"could not find class_dict.csv under {src}")
-
-    colour_to_native = _parse_class_dict(dict_path)
-    native_to_canon = cfg.sdd_class_map
-    if not native_to_canon:
-        raise RuntimeError("cfg.data.sdd_class_map is empty; check configs/taxonomy.yaml")
-
-    # colour -> canonical index
-    colour_to_canon: dict[tuple[int, int, int], int] = {}
-    for colour, native in colour_to_native.items():
-        canon = native_to_canon.get(native)
-        if canon is None:
-            canon = native_to_canon.get(native.replace(" ", "-"), 0)
-        colour_to_canon[colour] = int(canon)
+    out_root = Path(out_root)
+    img_dir, lbl_dir, xml_dir, dict_path = _find_sdd(Path(src))
+    class_map = cfg.sdd_class_map
+    natives = _parse_class_dict(dict_path)
+    unknown = sorted(set(natives.values()) - set(class_map))
+    if unknown:
+        raise RuntimeError(f"classes missing from sdd_class_map: {unknown}")
+    colour_to_canon = {colour: int(class_map[name]) for colour, name in natives.items()}
 
     for sub in ("images", "masks", "boxes", "meta"):
         (out_root / sub).mkdir(parents=True, exist_ok=True)
 
-    names: list[str] = []
-    for img_p in sorted(img_dir.glob("*.jpg")) + sorted(img_dir.glob("*.png")):
-        lbl_p = None
-        for ext in (".png", ".jpg"):
-            cand = lbl_dir / f"{img_p.stem}{ext}"
-            if cand.exists():
-                lbl_p = cand
-                break
-        if lbl_p is None:
-            continue
-        img = cv2.imread(str(img_p))
-        lbl = cv2.imread(str(lbl_p))
-        if img is None or lbl is None:
-            continue
+    def convert(img_p: Path) -> str | None:
         name = img_p.stem
+        try:
+            ElementTree.parse(xml_dir / f"{name}.xml")
+        except ElementTree.ParseError:  # 389.xml is a JPEG in the official v1.1 archive
+            log.warning("skipping %s: its annotation file is not XML", name)
+            return None
+        img = cv2.imread(str(img_p))
+        lbl = cv2.imread(str(lbl_dir / f"{name}.png"))
+        if img is None or lbl is None or img.shape != lbl.shape:
+            raise RuntimeError(f"unreadable or mismatched image and label for {name}")
+        scale = max_side / max(img.shape[:2])
+        size = (round(img.shape[1] * scale), round(img.shape[0] * scale))
         mask = _remap_label_image(lbl, colour_to_canon, cfg.num_classes)
+        img = cv2.resize(img, size, interpolation=cv2.INTER_AREA)
+        mask = cv2.resize(mask, size, interpolation=cv2.INTER_NEAREST)
         cv2.imwrite(str(out_root / "images" / f"{name}.png"), img)
         cv2.imwrite(str(out_root / "masks" / f"{name}.png"), mask)
-        boxes = _instances_from_mask(mask, cfg)
-        (out_root / "boxes" / f"{name}.json").write_text(json.dumps(boxes, indent=1))
+        boxes = _polygon_boxes(xml_dir / f"{name}.xml", class_map, mask.shape, scale)
+        (out_root / "boxes" / f"{name}.json").write_text(json.dumps(boxes))
         (out_root / "meta" / f"{name}.json").write_text(json.dumps({"origin": "semantic_drone"}))
-        names.append(name)
+        return name
 
+    with ThreadPoolExecutor(4) as pool:
+        converted = pool.map(convert, sorted(img_dir.glob("*.jpg")))
+        names = [name for name in converted if name]
     if not names:
-        raise RuntimeError(f"no image/label pairs found under {src}")
+        raise RuntimeError(f"no images under {img_dir}")
 
-    splits = make_splits(names, n_train, n_val, n_test, seed)
+    splits = block_splits(names, n_train, n_val, n_test, seed)
     write_splits(out_root, splits)
     return {"n_scenes": len(names), "root": str(out_root), "splits": splits}
 
@@ -356,24 +398,6 @@ def _remap_label_image(lbl_bgr: np.ndarray, colour_to_canon: dict, num_classes: 
         out[matched] = vals[order][pos[matched]]
     mask = out.reshape(rgb.shape[:2])
     return np.clip(mask, 0, num_classes - 1).astype(np.uint8)
-
-
-def _instances_from_mask(mask: np.ndarray, cfg: DataCfg) -> list[dict[str, Any]]:
-    """Connected components per class -> instance boxes (real data has no boxes)."""
-    out: list[dict[str, Any]] = []
-    for cls in range(cfg.num_classes):
-        if cls == 0:  # background is not an object
-            continue
-        binary = (mask == cls).astype(np.uint8)
-        if binary.sum() == 0:
-            continue
-        n, labels, stats, _ = cv2.connectedComponentsWithStats(binary, connectivity=8)
-        for i in range(1, n):
-            x, y, w, h, area = stats[i]
-            if area < 12:
-                continue
-            out.append({"class": int(cls), "bbox": [int(x), int(y), int(x + w), int(y + h)], "area": int(area)})
-    return out
 
 
 # --------------------------------------------------------------------------- #

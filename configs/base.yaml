@@ -3,7 +3,6 @@
 
 run:
   name: base
-  out_dir: artifacts
   device: auto        # auto -> cuda > mps > cpu
   seed: 1337
   deterministic: true

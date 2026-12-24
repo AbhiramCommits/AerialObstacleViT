@@ -1,0 +1,7 @@
+cluster,tag,tags,n_frames,miou,split_miou,delta_miou,landing_zone_iou,split_landing_zone_iou,delta_landing_zone_iou,map_50,split_map_50,delta_map_50
+0,low-contrast/haze,low-contrast/haze;altitude-shift (zoomed-in),4,0.348378,0.518777,-0.170399,0.68414,0.778058,-0.093918,0.06323,0.025932,0.037298
+1,dense-objects,dense-objects;small-object,34,0.349466,0.518777,-0.169311,0.709733,0.778058,-0.068325,0.021741,0.025932,-0.004191
+2,boundary-ambiguity,boundary-ambiguity;low-contrast/haze,12,0.374102,0.518777,-0.144675,0.789183,0.778058,0.011125,0.034248,0.025932,0.008316
+3,altitude-shift (zoomed-in),altitude-shift (zoomed-in);glare,22,0.428892,0.518777,-0.089885,0.790745,0.778058,0.012687,0.015193,0.025932,-0.010739
+4,altitude-shift (zoomed-in),altitude-shift (zoomed-in),3,0.438645,0.518777,-0.080132,0.669454,0.778058,-0.108604,0.024257,0.025932,-0.001675
+5,low-contrast/haze,low-contrast/haze;altitude-shift (zoomed-in),4,0.260423,0.518777,-0.258354,0.89596,0.778058,0.117902,0.0,0.025932,-0.025932

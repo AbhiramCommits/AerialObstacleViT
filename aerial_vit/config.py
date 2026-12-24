@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from dataclasses import asdict, dataclass, field, fields, is_dataclass
 from pathlib import Path
 from typing import Any
@@ -32,8 +33,10 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = REPO_ROOT / "configs"
 CONFIGS_DIR = CONFIG_DIR  # alias
-ARTIFACTS_DIR = REPO_ROOT / "artifacts"
-REPORTS_DIR = REPO_ROOT / "reports"
+# AERIALVIT_RUN_SET=real writes to artifacts/real and reports/real, next to the synthetic results.
+RUN_SET = os.environ.get("AERIALVIT_RUN_SET", "")
+ARTIFACTS_DIR = REPO_ROOT / "artifacts" / RUN_SET
+REPORTS_DIR = REPO_ROOT / "reports" / RUN_SET
 RESULTS_DIR = ARTIFACTS_DIR / "results"
 FIGURES_DIR = REPORTS_DIR / "figures"
 
@@ -210,7 +213,7 @@ class RunCfg:
     """Run bookkeeping."""
 
     name: str = "smoke"
-    out_dir: str = "artifacts"
+    out_dir: str = str(ARTIFACTS_DIR.relative_to(REPO_ROOT))
     device: str = "auto"  # auto | cpu | mps | cuda
     seed: int = 1337
     deterministic: bool = True

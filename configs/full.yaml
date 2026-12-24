@@ -1,4 +1,4 @@
-# Full run: the configuration actually used for the headline numbers in the
+# Full run: the configuration for the synthetic-scene numbers in the
 # README. Sized for one machine (8-core Apple M3, CPU/MPS, 16 GB) -- see
 # docs in README "How to run" for the hardware the numbers were measured on.
 defaults: base

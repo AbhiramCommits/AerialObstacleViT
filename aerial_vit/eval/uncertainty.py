@@ -13,7 +13,7 @@ Four complementary signals, because they fail differently:
 ``kNN OOD distance``     distance from the frame's frozen DINOv2 CLS embedding to
                          its k-th nearest *training* embedding.  A training-free
                          signal that flags frames from outside the training
-                         manifold -- the honest way to ask "is this scene even
+                         manifold -- one way to ask "is this scene even
                          represented in my labels?".
 
 All functions are pure and take already-computed posteriors/features, so they are
