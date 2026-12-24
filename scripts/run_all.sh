@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# Reproduce every artifact in this repository, in dependency order.
+# Runs every stage on synthetic scenes, in dependency order.
 #
-#   bash scripts/run_all.sh                 # full reproduction (the README run)
+#   bash scripts/run_all.sh           
 #   CONFIG=configs/smoke.yaml bash scripts/run_all.sh   # fast smoke reproduction
 #
 # Every stage writes into artifacts/ (data, runs, results) and reports/.  The
-# script stops on the first failure; nothing is faked or defaulted.
+# script stops on the first failure.
 #
 set -euo pipefail
 

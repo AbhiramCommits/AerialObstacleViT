@@ -1,0 +1,131 @@
+{
+  "performed": true,
+  "repeat": 3,
+  "n_hard_frames_added": 24,
+  "base_train_size": 280,
+  "augmented_train_size": 352,
+  "mode": "full",
+  "epochs_per_run": 8,
+  "train_seconds_control": 19.731,
+  "train_seconds_hard": 24.31,
+  "trainable_params": 24140309,
+  "before": {
+    "miou": 0.518777,
+    "landing_zone_iou": 0.778058,
+    "map_50": 0.025932
+  },
+  "control": {
+    "miou": 0.520208,
+    "landing_zone_iou": 0.796778,
+    "map_50": 0.039104
+  },
+  "after": {
+    "miou": 0.552694,
+    "landing_zone_iou": 0.797645,
+    "map_50": 0.023503
+  },
+  "delta": {
+    "miou": 0.033917,
+    "map_50": -0.002429,
+    "landing_zone_iou": 0.019587
+  },
+  "delta_vs_control": {
+    "miou": 0.032486,
+    "map_50": -0.015601,
+    "landing_zone_iou": 0.000867
+  },
+  "per_cluster": [
+    {
+      "cluster": 0,
+      "tag": "low-contrast/haze",
+      "n_frames": 4,
+      "miou_before": 0.414663,
+      "miou_control": 0.409293,
+      "miou_after": 0.419303,
+      "delta_miou": 0.00464,
+      "delta_miou_vs_control": 0.01001,
+      "map_50_before": 0.06323,
+      "map_50_control": 0.055382,
+      "map_50_after": 0.027051,
+      "delta_map_50": -0.036179,
+      "delta_map_50_vs_control": -0.028331
+    },
+    {
+      "cluster": 1,
+      "tag": "dense-objects",
+      "n_frames": 34,
+      "miou_before": 0.439021,
+      "miou_control": 0.437131,
+      "miou_after": 0.499996,
+      "delta_miou": 0.060975,
+      "delta_miou_vs_control": 0.062865,
+      "map_50_before": 0.021741,
+      "map_50_control": 0.047703,
+      "map_50_after": 0.027708,
+      "delta_map_50": 0.005967,
+      "delta_map_50_vs_control": -0.019995
+    },
+    {
+      "cluster": 2,
+      "tag": "boundary-ambiguity",
+      "n_frames": 12,
+      "miou_before": 0.458789,
+      "miou_control": 0.39348,
+      "miou_after": 0.428914,
+      "delta_miou": -0.029875,
+      "delta_miou_vs_control": 0.035434,
+      "map_50_before": 0.034248,
+      "map_50_control": 0.038743,
+      "map_50_after": 0.031793,
+      "delta_map_50": -0.002455,
+      "delta_map_50_vs_control": -0.00695
+    },
+    {
+      "cluster": 3,
+      "tag": "altitude-shift (zoomed-in)",
+      "n_frames": 22,
+      "miou_before": 0.490925,
+      "miou_control": 0.528211,
+      "miou_after": 0.52873,
+      "delta_miou": 0.037805,
+      "delta_miou_vs_control": 0.000519,
+      "map_50_before": 0.015193,
+      "map_50_control": 0.011589,
+      "map_50_after": 0.009042,
+      "delta_map_50": -0.006151,
+      "delta_map_50_vs_control": -0.002547
+    },
+    {
+      "cluster": 4,
+      "tag": "altitude-shift (zoomed-in)",
+      "n_frames": 3,
+      "miou_before": 0.532114,
+      "miou_control": 0.575259,
+      "miou_after": 0.536437,
+      "delta_miou": 0.004323,
+      "delta_miou_vs_control": -0.038822,
+      "map_50_before": 0.024257,
+      "map_50_control": 0.006303,
+      "map_50_after": 0.017739,
+      "delta_map_50": -0.006518,
+      "delta_map_50_vs_control": 0.011436
+    },
+    {
+      "cluster": 5,
+      "tag": "low-contrast/haze",
+      "n_frames": 4,
+      "miou_before": 0.216461,
+      "miou_control": 0.284661,
+      "miou_after": 0.248187,
+      "delta_miou": 0.031726,
+      "delta_miou_vs_control": -0.036474,
+      "map_50_before": 0.0,
+      "map_50_control": 0.0,
+      "map_50_after": 0.013861,
+      "delta_map_50": 0.013861,
+      "delta_map_50_vs_control": 0.013861
+    }
+  ],
+  "test_split_unchanged": true,
+  "note": "hard frames are mined from the validation split; the test split is never used for training. 'control' is the same warm-start + same epochs trained WITHOUT the hard frames, so delta_vs_control isolates the effect of the hard examples themselves."
+}

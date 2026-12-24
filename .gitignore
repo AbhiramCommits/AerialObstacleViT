@@ -50,3 +50,6 @@ htmlcov/
 /artifacts/*/models/
 /artifacts/*/tmp/
 /reports/*/figures/hard_case_montage.png
+/artifacts/*/results/coco/
+/artifacts/results/*
+!/artifacts/results/.gitkeep

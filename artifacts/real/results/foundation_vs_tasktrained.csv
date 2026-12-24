@@ -1,0 +1,4 @@
+method,trainable_params,total_params,trainable_pct,miou,landing_zone_iou,map_50,map_50_95,rare_map_50,rare_classes,ms_per_image,device,n_test,zero_shot,source_artifact
+DINOv2 (frozen) + linear head,2083733,24140309,8.6318,0.506709,0.773245,0.041937,0.007684,0.036825,"person,vehicle",18.707,cuda:NVIDIA A40,79,False,artifacts/results/real_linear
+owlvit (zero-shot),0,153231879,0.0,0.238232,0.546162,0.212992,0.124297,0.241263,"person,vehicle",25.363,cuda:NVIDIA A40,79,True,artifacts/results/zeroshot_owlvit.json
+clip (zero-shot),0,151277313,0.0,0.223757,0.312127,0.043273,0.014999,0.0,"person,vehicle",53.394,cuda:NVIDIA A40,79,True,artifacts/results/zeroshot_clip.json

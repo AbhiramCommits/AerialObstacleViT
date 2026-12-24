@@ -50,7 +50,7 @@ def resolve_device(spec: str = "auto") -> torch.device:
 
 
 def device_name(device: torch.device) -> str:
-    """Human-readable device description, recorded verbatim in artifacts."""
+    """Human-readable device description, recorded in artifacts."""
     if device.type == "cuda":
         try:
             return f"cuda:{torch.cuda.get_device_name(device.index or 0)}"

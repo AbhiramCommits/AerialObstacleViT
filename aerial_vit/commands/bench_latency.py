@@ -36,7 +36,11 @@ log = get_logger("aerialvit.bench")
 def _onnx_runner(path: Path, providers: list[str]):
     import onnxruntime as ort
 
-    sess = ort.InferenceSession(str(path), providers=providers)
+    # By default ONNX Runtime starts one thread per core of the host, even in a
+    # container that may only use a few of them. PyTorch's count is comparable.
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = torch.get_num_threads()
+    sess = ort.InferenceSession(str(path), opts, providers=providers)
 
     def _run(x: torch.Tensor):
         return sess.run(None, {"images": x.cpu().numpy()})

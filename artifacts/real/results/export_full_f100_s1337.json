@@ -1,0 +1,81 @@
+{
+  "run": "full_f100_s1337",
+  "checkpoint": "/root/AerialObstacleViT/artifacts/real/runs/ablation/full_f100_s1337/best.pt",
+  "mode": "full",
+  "image_size": 224,
+  "device_used_for_parity": "cpu",
+  "source_device": "cuda:NVIDIA A40",
+  "torchscript": {
+    "max_abs_diff": 0.0,
+    "per_output_max_abs_diff": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "argmax_agreement": 1.0,
+    "miou": 1.0,
+    "tolerance": 0.0001,
+    "passed": true,
+    "path": "/root/AerialObstacleViT/artifacts/real/models/full_f100_s1337.torchscript"
+  },
+  "onnx": {
+    "path": "/root/AerialObstacleViT/artifacts/real/models/full_f100_s1337.onnx",
+    "exporter": "torchscript-legacy",
+    "opset": 17,
+    "dynamic_batch": true,
+    "size_bytes": 96841707,
+    "external_data_bytes": 0,
+    "total_bytes": 96841707,
+    "external_data_file": null,
+    "n_outputs": 7,
+    "output_names": [
+      "seg_logits",
+      "L0_cls",
+      "L0_reg",
+      "L0_obj",
+      "L1_cls",
+      "L1_reg",
+      "L1_obj"
+    ],
+    "onnx_ir_version": 8,
+    "onnxruntime_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "export_errors": [
+      "dynamo: RuntimeError: onnxscript not installed"
+    ],
+    "max_abs_diff": 1.478e-05,
+    "per_output_max_abs_diff": [
+      1.478e-05,
+      3.34e-06,
+      5.72e-06,
+      2.38e-06,
+      5.72e-06,
+      1.24e-05,
+      4.05e-06
+    ],
+    "argmax_agreement": 1.0,
+    "miou": 1.0,
+    "tolerance": 0.001,
+    "passed": true
+  },
+  "dynamic_batch_ok": true,
+  "dynamic_batch_error": "",
+  "parameter_summary": {
+    "mode": "full",
+    "lora_impl": null,
+    "lora_modules": [],
+    "total_params": 24140309,
+    "trainable_params": 24140309,
+    "frozen_params": 0,
+    "trainable_pct": 100.0,
+    "head_params": 2083733,
+    "backbone_params": 22056576
+  }
+}

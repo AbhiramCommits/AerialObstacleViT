@@ -1,0 +1,181 @@
+{
+  "miou": 0.223757,
+  "pixel_accuracy": 0.358806,
+  "frequency_weighted_iou": 0.264826,
+  "per_class_iou": {
+    "background": 0.078659,
+    "paved-area": 0.282157,
+    "grass": 0.27876,
+    "roof": 0.392741,
+    "tree": 0.248002,
+    "water": 0.347005,
+    "person": 0.034272,
+    "vehicle": 0.128456
+  },
+  "classes_in_eval": 8,
+  "n_pixels": 3963904,
+  "confusion_matrix": [
+    [
+      82925,
+      96295,
+      31713,
+      47358,
+      50263,
+      4395,
+      75993,
+      21180
+    ],
+    [
+      151708,
+      560036,
+      30814,
+      169674,
+      46108,
+      11271,
+      614300,
+      113089
+    ],
+    [
+      386539,
+      38924,
+      267503,
+      14180,
+      23526,
+      51,
+      91826,
+      8284
+    ],
+    [
+      13668,
+      58527,
+      3423,
+      262977,
+      6346,
+      985,
+      26632,
+      6029
+    ],
+    [
+      64993,
+      80246,
+      57183,
+      37132,
+      145506,
+      2743,
+      54614,
+      13323
+    ],
+    [
+      21562,
+      10353,
+      0,
+      21270,
+      3817,
+      46091,
+      7690,
+      2597
+    ],
+    [
+      1141,
+      2554,
+      5531,
+      221,
+      914,
+      0,
+      31419,
+      1171
+    ],
+    [
+      4504,
+      937,
+      121,
+      1172,
+      0,
+      0,
+      2742,
+      25815
+    ]
+  ],
+  "class_names": [
+    "background",
+    "paved-area",
+    "grass",
+    "roof",
+    "tree",
+    "water",
+    "person",
+    "vehicle"
+  ],
+  "landing_zone_iou": 0.312127,
+  "landing_zone_f1": 0.475758,
+  "landing_zone_precision": 0.721191,
+  "landing_zone_recall": 0.354959,
+  "landing_zone_accuracy": 0.501139,
+  "landing_zone_tp": 897277,
+  "landing_zone_fp": 346883,
+  "landing_zone_fn": 1630556,
+  "landing_zone_tn": 1089188,
+  "det_map": 0.014999,
+  "det_map_50": 0.043273,
+  "det_map_75": 0.009815,
+  "det_n_gt": 1982,
+  "det_n_pred": 288,
+  "det_n_images": 79,
+  "det_eval_classes": [
+    "background",
+    "paved-area",
+    "grass",
+    "roof",
+    "tree",
+    "water",
+    "person",
+    "vehicle"
+  ],
+  "det_per_class_ap50": {
+    "background": null,
+    "paved-area": null,
+    "grass": null,
+    "roof": 0.158911,
+    "tree": 0.014182,
+    "water": null,
+    "person": 0.0,
+    "vehicle": 0.0
+  },
+  "det_n_gt_per_class": {
+    "background": 0,
+    "paved-area": 0,
+    "grass": 0,
+    "roof": 65,
+    "tree": 1499,
+    "water": 0,
+    "person": 335,
+    "vehicle": 83
+  },
+  "rare_classes": [
+    "person",
+    "vehicle"
+  ],
+  "rare_map": 0.0,
+  "rare_map_50": 0.0,
+  "rare_per_class_ap50": {
+    "person": 0.0,
+    "vehicle": 0.0
+  },
+  "method": "clip",
+  "model_id": "openai/clip-vit-base-patch32",
+  "trainable_params": 0,
+  "total_params": 151277313,
+  "trainable_pct": 0.0,
+  "zero_shot": true,
+  "device": "cuda:NVIDIA A40",
+  "split": "test",
+  "split_size": 79,
+  "ms_per_image": 53.394,
+  "ms_per_image_median": 51.499,
+  "total_seconds": 6.069,
+  "image_size": [
+    224,
+    224
+  ],
+  "prompt_file": "configs/prompts.yaml"
+}
